@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "title": "Graphify",
+      "url": "https://github.com/safishamsi/graphify",
+      "reason": "Persistent graph, confidence labels, Obsidian export"
+    },
+    {
+      "title": "Understand Anything",
+      "url": "https://github.com/Lum1104/Understand-Anything",
+      "reason": "Dashboard, guided tours, diff impact and knowledge analysis"
+    }
+  ]
+}

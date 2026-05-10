@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Knowledge Brain</title>
+    <link rel="stylesheet" href="/styles.css?v=20260510c">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="nav">
+        <div class="brand">
+          <span class="brand-mark">KB</span>
+          <div>
+            <strong>Knowledge Brain</strong>
+            <small>Autonomous memory ops</small>
+          </div>
+        </div>
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#review" class="nav-link">Review Queue</a>
+        <a href="#graph-section" class="nav-link">Graph</a>
+        <a href="#runs-section" class="nav-link">Runs</a>
+        <a href="#vault-section" class="nav-link">Vault</a>
+      </aside>
+
+      <main class="main">
+        <header class="hero" id="overview">
+          <div>
+            <p class="eyebrow">Self-healing Obsidian agent</p>
+            <h1>Knowledge operations for messy project memory</h1>
+            <p class="lede">Watches sources, builds a cited graph, reviews contradictions with AI, proposes repairs, and regenerates an Obsidian vault.</p>
+          </div>
+          <div class="hero-actions">
+            <div class="status" id="status">Loading</div>
+            <code>npm run watch -- sample-corpus</code>
+          </div>
+        </header>
+
+        <section class="kpi-grid" id="storyStrip"></section>
+
+        <section class="panel autopilot-panel">
+          <div class="section-head">
+            <div>
+              <h2>Autonomous Maintenance Loop</h2>
+              <p>One action runs the full agent cycle: build, detect drift, review, repair, update vault, and write proof.</p>
+            </div>
+            <button id="autopilotButton">Run Agent Loop</button>
+          </div>
+          <div id="autopilotProof" class="proof-grid"></div>
+        </section>
+
+        <section class="panel handoff-panel">
+          <div class="section-head">
+            <div>
+              <h2>Agent Handoff Pack</h2>
+              <p>Compact project memory for Codex, Claude, Cursor, Gemini, and the next AI agent session.</p>
+            </div>
+            <code>knowledge-brain init .</code>
+          </div>
+          <div class="handoff-grid">
+            <div id="handoffFiles" class="handoff-files"></div>
+            <pre id="handoffPrompt">Loading handoff pack...</pre>
+          </div>
+        </section>
+
+        <section class="workbench">
+          <article class="panel ask-panel">
+            <div class="section-head">
+              <div>
+                <h2>Ask The Brain</h2>
+                <p>Answers are grounded in graph nodes and source citations.</p>
+              </div>
+            </div>
+            <form id="queryForm" class="ask-form">
+              <input id="queryInput" value="What is Knowledge Brain trying to build?" aria-label="Question">
+              <button>Ask</button>
+            </form>
+            <pre id="answer">Ask a question after the graph loads.</pre>
+            <div id="citations" class="citations"></div>
+          </article>
+
+          <article class="panel review-panel" id="review">
+            <div class="section-head">
+              <div>
+                <h2>Review Queue</h2>
+                <p>Contradictions and repair proposals the agent surfaced.</p>
+              </div>
+            </div>
+            <div id="repairs" class="repair-list"></div>
+          </article>
+        </section>
+
+        <section class="panel brief-panel">
+          <div class="section-head">
+            <div>
+              <h2>Project Intelligence Brief</h2>
+              <p>AI or fallback summary of current graph state, risk, and next action.</p>
+            </div>
+          </div>
+          <pre id="brief">Loading brief...</pre>
+        </section>
+
+        <section class="panel graph-panel" id="graph-section">
+          <div class="panel-head">
+            <div>
+              <h2>Graph Evidence</h2>
+              <p id="graphMeta">Waiting for graph data</p>
+            </div>
+            <div class="filters">
+              <button data-filter="all" class="active">All</button>
+              <button data-filter="handoff">Handoff</button>
+              <button data-filter="needs-review">Review</button>
+              <button data-filter="claim">Claims</button>
+              <button data-filter="symbol">Code</button>
+              <button data-filter="source">Sources</button>
+            </div>
+          </div>
+          <div class="graph-stage">
+            <div class="graph-tools" aria-label="Graph camera controls">
+              <button data-graph-action="zoom-out" title="Zoom out" aria-label="Zoom out">-</button>
+              <button data-graph-action="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+              <button data-graph-action="fit" title="Fit graph" aria-label="Fit graph">Fit</button>
+              <button data-graph-action="reset" title="Reset graph" aria-label="Reset graph">Reset</button>
+              <span id="zoomLevel">100%</span>
+            </div>
+            <svg id="graph" viewBox="0 0 960 520" role="img" aria-label="Knowledge graph"></svg>
+          </div>
+          <div id="graphList" class="graph-list"></div>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel" id="runs-section">
+            <div class="section-head">
+              <div>
+                <h2>Agent Runs</h2>
+                <p>Every build has traceable steps.</p>
+              </div>
+            </div>
+            <div id="runs" class="runs"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <h2>Timeline</h2>
+                <p>Recent audit events.</p>
+              </div>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </article>
+
+          <article class="panel" id="vault-section">
+            <div class="section-head">
+              <div>
+                <h2>Selected Node</h2>
+                <p>Source evidence and relationships.</p>
+              </div>
+            </div>
+            <div id="details" class="details">Click a node to inspect evidence and relationships.</div>
+          </article>
+        </section>
+
+        <section class="panel report-panel">
+          <div class="section-head">
+            <div>
+              <h2>Repair Report</h2>
+              <p>Human-readable summary written by the agent.</p>
+            </div>
+          </div>
+          <pre id="report">Loading report...</pre>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js?v=20260510c"></script>
+  </body>
+</html>

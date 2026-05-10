@@ -1,0 +1,8 @@
+node_modules/
+brain-out/
+brain-vault/
+/.knowledge-brain/
+/references/
+.env
+.DS_Store
+*.log

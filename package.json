@@ -1,0 +1,22 @@
+{
+  "name": "knowledge-brain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "knowledge-brain": "src/cli.mjs",
+    "kb": "src/cli.mjs"
+  },
+  "scripts": {
+    "brain": "node src/cli.mjs",
+    "autopilot": "node src/cli.mjs autopilot",
+    "demo": "node src/cli.mjs demo",
+    "full-demo": "node src/cli.mjs full-demo",
+    "query": "node src/cli.mjs query",
+    "serve": "node src/server.mjs",
+    "watch": "node src/cli.mjs watch"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
